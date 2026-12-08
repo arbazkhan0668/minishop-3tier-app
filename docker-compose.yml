@@ -1,0 +1,55 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-shopdb}
+      MYSQL_USER: ${DB_USER:-minishop}
+      MYSQL_PASSWORD: ${DB_PASS:?Set DB_PASS in your local .env file}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your local .env file}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--host=127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - backend-db-net
+
+  backend:
+    image: ${BACKEND_IMAGE:-minishop-backend:local}
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_NAME: ${DB_NAME:-shopdb}
+      DB_USER: ${DB_USER:-minishop}
+      DB_PASS: ${DB_PASS:?Set DB_PASS in your local .env file}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    expose:
+      - "8080"
+    networks:
+      - frontend-backend-net
+      - backend-db-net
+
+  frontend:
+    image: ${FRONTEND_IMAGE:-minishop-frontend:local}
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - frontend-backend-net
+
+volumes:
+  mysql_data:
+
+networks:
+  frontend-backend-net:
+  backend-db-net:

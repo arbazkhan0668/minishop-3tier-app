@@ -6,3 +6,4 @@
 .idea/
 .vscode/
 debug-notes.md
+docker-compose.prod.yml

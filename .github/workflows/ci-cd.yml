@@ -55,7 +55,7 @@ jobs:
           context: ./backend
           file: ./backend/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/minishop-backend:v1.0.0
+          tags: ${{ secrets.DOCKER_USERNAME }}/minishop-backend:v1
 
       
       - name: Build and Push Frontend Image
@@ -64,7 +64,7 @@ jobs:
           context: ./frontend
           file: ./frontend/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/minishop-frontend:v1.0.0
+          tags: ${{ secrets.DOCKER_USERNAME }}/minishop-frontend:v1
 
       
       - name: Copy docker-compose.yml to EC2
@@ -90,8 +90,8 @@ jobs:
             DB_USER=${{ secrets.DB_USER }}
             DB_PASS=${{ secrets.DB_PASS }}
             MYSQL_ROOT_PASSWORD=${{ secrets.MYSQL_ROOT_PASSWORD }}
-            BACKEND_IMAGE=${{ secrets.DOCKER_USERNAME }}/minishop-backend:v1.0.0
-            FRONTEND_IMAGE=${{ secrets.DOCKER_USERNAME }}/minishop-frontend:v1.0.0
+            BACKEND_IMAGE=${{ secrets.DOCKER_USERNAME }}/minishop-backend:v1
+            FRONTEND_IMAGE=${{ secrets.DOCKER_USERNAME }}/minishop-frontend:v1
             FRONTEND_PORT=${{ secrets.FRONTEND_PORT }}
             EOF
 

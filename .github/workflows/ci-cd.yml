@@ -84,6 +84,14 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+
+            if ! sudo docker compose version &> /dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y docker-compose-plugin
+            fi
+             sudo usermod -aG docker $USER
+             
+
             cd ~/minishop
             cat <<EOF > .env
             DB_NAME=${{ secrets.DB_NAME }}

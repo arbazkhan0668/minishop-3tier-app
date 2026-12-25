@@ -84,11 +84,16 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+            set -e
+            sudo systemctl stop nginx || true
+            sudo systemctl disable nginx || true
+
 
             if ! sudo docker compose version &> /dev/null; then
               sudo apt-get update
               sudo apt-get install -y docker-compose-plugin
             fi
+            
              sudo usermod -aG docker $USER
              
 
